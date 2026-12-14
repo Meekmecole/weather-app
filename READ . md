@@ -1,0 +1,13 @@
+# Weather App
+
+A simple installable weather app built with HTML, CSS, and JavaScript.
+Search any city to see its current temperature and wind speed.
+Weather data comes from Open-Meteo.
+
+## Features
+- City search
+- Installable on phone and PC (PWA)
+- Opens offline (live weather needs internet)
+
+## Run it
+Open `index.html` with Live Server in VS Code.
