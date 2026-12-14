@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <body>
+    <button id="make">Download icons</button>
+    <script>
+      function makeIcons(size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, "#60a5fa");
+        gradient.addColorStop(1, "#4f46e5");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.font = size * 0.6 + "px serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("⛅", size / 2, size / 2 + size * 0.04);
+
+        const link = document.createElement("a");
+        link.download = "icon-" + size + ".png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      }
+
+      document.getElementById("make").addEventListener("click", function () {
+        makeIcons(192);
+        makeIcons(512);
+      });
+    </script>
+  </body>
+</html>
